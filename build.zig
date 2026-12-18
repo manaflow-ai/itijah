@@ -50,7 +50,7 @@ pub fn build(b: *std.Build) void {
         const diff_mod = b.createModule(.{
             .root_source_file = b.path("src/test/diff_oracle.zig"),
             .target = b.graph.host,
-            .optimize = .ReleaseFast,
+            .optimize = .fast,
             .link_libc = true,
         });
         diff_mod.addImport("itijah", internal_mod);
@@ -70,7 +70,7 @@ pub fn build(b: *std.Build) void {
         const bench_mod = b.createModule(.{
             .root_source_file = b.path("bench/bench.zig"),
             .target = b.graph.host,
-            .optimize = .ReleaseFast,
+            .optimize = .fast,
             .link_libc = true,
         });
         bench_mod.addImport("itijah", internal_mod);
@@ -87,7 +87,7 @@ pub fn build(b: *std.Build) void {
             const compare_mod = b.createModule(.{
                 .root_source_file = b.path("bench/compare.zig"),
                 .target = b.graph.host,
-                .optimize = .ReleaseFast,
+                .optimize = .fast,
                 .link_libc = true,
             });
             compare_mod.addImport("itijah", internal_mod);
@@ -99,7 +99,7 @@ pub fn build(b: *std.Build) void {
                 const zabadi_mod = b.createModule(.{
                     .root_source_file = .{ .cwd_relative = "../zabadi/src/lib.zig" },
                     .target = b.graph.host,
-                    .optimize = .ReleaseFast,
+                    .optimize = .fast,
                 });
                 const zabadi_uucode_fields: []const []const u8 = &.{
                     "bidi_class",
@@ -107,7 +107,7 @@ pub fn build(b: *std.Build) void {
                 };
                 const zabadi_uucode = uucode orelse b.dependency("uucode", .{
                     .target = b.graph.host,
-                    .optimize = .ReleaseFast,
+                    .optimize = .fast,
                     .fields = zabadi_uucode_fields,
                 }).module("uucode");
                 zabadi_mod.addImport("uucode", zabadi_uucode);

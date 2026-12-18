@@ -13,7 +13,7 @@
         },
     },
     .fingerprint = 0xae8afccd6159e191,
-    .minimum_zig_version = "0.16.0",
+    .minimum_zig_version = "0.17.0",
     .paths = .{
         "build.zig",
         "build.zig.zon",

@@ -1,7 +1,7 @@
 const std = @import("std");
 const mem = std.mem;
 const Allocator = mem.Allocator;
-const ArrayList = std.ArrayListUnmanaged;
+const ArrayList = std.ArrayList;
 
 const level_mod = @import("level.zig");
 const BidiLevel = level_mod.BidiLevel;
@@ -2337,7 +2337,7 @@ test "conformance regression: explicit controls do not perturb ordering (sample 
     var emb = try getParEmbeddingLevels(gpa, &cps, &dir);
     defer emb.deinit(gpa);
 
-    var actual_levels: std.ArrayListUnmanaged(BidiLevel) = .empty;
+    var actual_levels: std.ArrayList(BidiLevel) = .empty;
     defer actual_levels.deinit(gpa);
     for (emb.levels, 0..) |level, idx| {
         if (!ignored[idx]) {
@@ -2349,7 +2349,7 @@ test "conformance regression: explicit controls do not perturb ordering (sample 
     var vis = try reorder.reorderLine(gpa, &cps, emb.levels, dir.toLevel());
     defer vis.deinit(gpa);
 
-    var actual: std.ArrayListUnmanaged(u32) = .empty;
+    var actual: std.ArrayList(u32) = .empty;
     defer actual.deinit(gpa);
     for (vis.v_to_l) |logical_idx| {
         if (!ignored[logical_idx]) {
@@ -2373,7 +2373,7 @@ test "conformance regression: explicit controls with brackets in RTL (sample 6)"
     var emb = try getParEmbeddingLevels(gpa, &cps, &dir);
     defer emb.deinit(gpa);
 
-    var actual_levels: std.ArrayListUnmanaged(BidiLevel) = .empty;
+    var actual_levels: std.ArrayList(BidiLevel) = .empty;
     defer actual_levels.deinit(gpa);
     for (emb.levels, 0..) |level, idx| {
         if (!ignored[idx]) {
@@ -2385,7 +2385,7 @@ test "conformance regression: explicit controls with brackets in RTL (sample 6)"
     var vis = try reorder.reorderLine(gpa, &cps, emb.levels, dir.toLevel());
     defer vis.deinit(gpa);
 
-    var actual: std.ArrayListUnmanaged(u32) = .empty;
+    var actual: std.ArrayList(u32) = .empty;
     defer actual.deinit(gpa);
     for (vis.v_to_l) |logical_idx| {
         if (!ignored[logical_idx]) {
@@ -2410,7 +2410,7 @@ test "conformance regression: R ON RLE B in ltr keeps ON at level 0" {
     var emb = try getParEmbeddingLevels(gpa, &cps, &dir);
     defer emb.deinit(gpa);
 
-    var actual_levels: std.ArrayListUnmanaged(BidiLevel) = .empty;
+    var actual_levels: std.ArrayList(BidiLevel) = .empty;
     defer actual_levels.deinit(gpa);
     for (emb.levels, 0..) |level, idx| {
         if (!ignored[idx]) {
@@ -2422,7 +2422,7 @@ test "conformance regression: R ON RLE B in ltr keeps ON at level 0" {
     var vis = try reorder.reorderLine(gpa, &cps, emb.levels, dir.toLevel());
     defer vis.deinit(gpa);
 
-    var actual: std.ArrayListUnmanaged(u32) = .empty;
+    var actual: std.ArrayList(u32) = .empty;
     defer actual.deinit(gpa);
     for (vis.v_to_l) |logical_idx| {
         if (!ignored[logical_idx]) {
@@ -2466,7 +2466,7 @@ test "conformance regression: BidiCharacter sample 1" {
     var emb = try getParEmbeddingLevels(gpa, &cps, &dir);
     defer emb.deinit(gpa);
 
-    var actual_levels: std.ArrayListUnmanaged(BidiLevel) = .empty;
+    var actual_levels: std.ArrayList(BidiLevel) = .empty;
     defer actual_levels.deinit(gpa);
     for (emb.levels, 0..) |level, idx| {
         if (!ignored[idx]) {
@@ -2477,7 +2477,7 @@ test "conformance regression: BidiCharacter sample 1" {
 
     var vis = try reorder.reorderLine(gpa, &cps, emb.levels, dir.toLevel());
     defer vis.deinit(gpa);
-    var actual_order: std.ArrayListUnmanaged(u32) = .empty;
+    var actual_order: std.ArrayList(u32) = .empty;
     defer actual_order.deinit(gpa);
     for (vis.v_to_l) |logical_idx| {
         if (!ignored[logical_idx]) {
@@ -2501,7 +2501,7 @@ test "conformance regression: BidiCharacter sample 4" {
     var emb = try getParEmbeddingLevels(gpa, &cps, &dir);
     defer emb.deinit(gpa);
 
-    var actual_levels: std.ArrayListUnmanaged(BidiLevel) = .empty;
+    var actual_levels: std.ArrayList(BidiLevel) = .empty;
     defer actual_levels.deinit(gpa);
     for (emb.levels, 0..) |level, idx| {
         if (!ignored[idx]) {
@@ -2512,7 +2512,7 @@ test "conformance regression: BidiCharacter sample 4" {
 
     var vis = try reorder.reorderLine(gpa, &cps, emb.levels, dir.toLevel());
     defer vis.deinit(gpa);
-    var actual_order: std.ArrayListUnmanaged(u32) = .empty;
+    var actual_order: std.ArrayList(u32) = .empty;
     defer actual_order.deinit(gpa);
     for (vis.v_to_l) |logical_idx| {
         if (!ignored[logical_idx]) {

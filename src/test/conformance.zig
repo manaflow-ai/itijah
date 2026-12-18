@@ -150,7 +150,7 @@ fn splitAndTrim(line: []const u8, sep: u8) struct { []const u8, []const u8 } {
 
 fn parseExpectedLevelsInto(
     allocator: std.mem.Allocator,
-    out: *std.ArrayListUnmanaged(ExpectedLevel),
+    out: *std.ArrayList(ExpectedLevel),
     raw: []const u8,
 ) !void {
     out.clearRetainingCapacity();
@@ -167,7 +167,7 @@ fn parseExpectedLevelsInto(
 
 fn parseExpectedOrderingInto(
     allocator: std.mem.Allocator,
-    out: *std.ArrayListUnmanaged(u32),
+    out: *std.ArrayList(u32),
     raw: []const u8,
 ) !void {
     out.clearRetainingCapacity();
@@ -224,7 +224,7 @@ fn runCase(
         if (vis.v_to_l[vis.l_to_v[logical_idx]] != logical_idx) return false;
     }
 
-    var actual_ordering: std.ArrayListUnmanaged(u32) = .empty;
+    var actual_ordering: std.ArrayList(u32) = .empty;
     defer actual_ordering.deinit(allocator);
     for (vis.v_to_l) |logical_idx| {
         if (!expected_levels[logical_idx].ignored) {
@@ -247,14 +247,14 @@ fn runBidiTest(allocator: std.mem.Allocator, mode: Mode) !Stats {
     var have_expected_levels = false;
     var have_expected_reorder = false;
 
-    var expected_levels: std.ArrayListUnmanaged(ExpectedLevel) = .empty;
+    var expected_levels: std.ArrayList(ExpectedLevel) = .empty;
     defer expected_levels.deinit(allocator);
-    var expected_ordering: std.ArrayListUnmanaged(u32) = .empty;
+    var expected_ordering: std.ArrayList(u32) = .empty;
     defer expected_ordering.deinit(allocator);
 
-    var classes: std.ArrayListUnmanaged(itijah.BidiClass) = .empty;
+    var classes: std.ArrayList(itijah.BidiClass) = .empty;
     defer classes.deinit(allocator);
-    var cps: std.ArrayListUnmanaged(u21) = .empty;
+    var cps: std.ArrayList(u21) = .empty;
     defer cps.deinit(allocator);
 
     var line_iter = std.mem.splitScalar(u8, bidi_test_data, '\n');
@@ -357,11 +357,11 @@ fn runBidiTest(allocator: std.mem.Allocator, mode: Mode) !Stats {
 fn runBidiCharacterTest(allocator: std.mem.Allocator, mode: Mode) !Stats {
     var stats = Stats{};
     var line_iter = std.mem.splitScalar(u8, bidi_char_test_data, '\n');
-    var cps: std.ArrayListUnmanaged(u21) = .empty;
+    var cps: std.ArrayList(u21) = .empty;
     defer cps.deinit(allocator);
-    var expected_levels: std.ArrayListUnmanaged(ExpectedLevel) = .empty;
+    var expected_levels: std.ArrayList(ExpectedLevel) = .empty;
     defer expected_levels.deinit(allocator);
-    var expected_ordering: std.ArrayListUnmanaged(u32) = .empty;
+    var expected_ordering: std.ArrayList(u32) = .empty;
     defer expected_ordering.deinit(allocator);
 
     while (line_iter.next()) |line| {
